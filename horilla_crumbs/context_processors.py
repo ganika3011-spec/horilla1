@@ -5,7 +5,7 @@ from django.apps import apps
 from django.shortcuts import redirect
 from django.urls import Resolver404, path, resolve, reverse
 
-from base.context_processors import white_labelling_company
+from base.context_processors import display_company_name, white_labelling_company
 from employee.models import Employee
 from horilla.urls import urlpatterns
 
@@ -190,6 +190,10 @@ def breadcrumbs(request):
         request.session["breadcrumbs"] = [
             {"url": base_url, "name": company, "found": True}
         ]
+    elif request.session["breadcrumbs"]:
+        request.session["breadcrumbs"][0]["name"] = display_company_name(
+            request.session["breadcrumbs"][0]["name"]
+        )
 
     try:
         breadcrumbs = request.session["breadcrumbs"]

@@ -74,8 +74,9 @@
                 {% endif %}
             </span>
             <div class="oh-sidebar__company-details">
-                <span class="oh-sidebar__company-title"
-                    style="font-size: 13px">{{request.session.selected_company_instance.company}}.</span>
+                <span class="oh-sidebar__company-title" style="font-size: 13px">
+                    {% if request.session.selected_company_instance.company == "Horilla" %}HRMS{% else %}{{request.session.selected_company_instance.company}}{% endif %}.
+                </span>
                 <a href="#" class="oh-sidebar__company-link" style="font-size: 10px">
                     {% trans request.session.selected_company_instance.text %}
                 </a>
@@ -90,8 +91,9 @@
                 {% endif %}
             </span>
             <div class="oh-sidebar__company-details">
-                <span class="oh-sidebar__company-title"
-                    style="font-size: 13px">{{request.user.employee_get.employee_work_info.company_id}}.</span>
+                <span class="oh-sidebar__company-title" style="font-size: 13px">
+                    {% if request.user.employee_get.employee_work_info.company_id.company == "Horilla" %}HRMS{% else %}{{request.user.employee_get.employee_work_info.company_id}}{% endif %}.
+                </span>
                 <a href="#" class="oh-sidebar__company-link" style="font-size: 10px">{% trans "My Company" %}</a>
             </div>
         {% endif %}

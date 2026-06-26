@@ -40,6 +40,13 @@ class AllCompany:
     id = None
 
 
+def display_company_name(company_name):
+    """
+    Return the public brand label used in the UI.
+    """
+    return "HRMS" if company_name == "Horilla" else company_name
+
+
 def get_last_section(path):
     # Remove any trailing slash and split the path
     segments = path.strip("/").split("/")
@@ -170,13 +177,14 @@ def white_labelling_company(request):
         except:
             company = hq
 
+        company_name = company.company if company else "Horilla"
         return {
-            "white_label_company_name": company.company if company else "Horilla",
+            "white_label_company_name": display_company_name(company_name),
             "white_label_company": company,
         }
     else:
         return {
-            "white_label_company_name": "Horilla",
+            "white_label_company_name": "HRMS",
             "white_label_company": None,
         }
 
