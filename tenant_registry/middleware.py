@@ -17,6 +17,7 @@ import re
 from django.conf import settings
 from django.db import connections
 from django.http import Http404
+from django.shortcuts import redirect
 
 from horilla.horilla_middlewares import _thread_locals
 
@@ -95,6 +96,13 @@ class TenantMiddleware:
             # Persist to session so authenticated pages keep the tenant context
             if hasattr(request, "session"):
                 request.session["tenant_db"] = db_alias
+                
+            # Redirect uninitialized tenants to the setup page
+            if not tenant.is_ready:
+                init_url = f"/t/{tenant.slug}/initialize"
+                # Avoid redirect loop if already on initialize or static/media files
+                if not request.path_info.startswith(init_url) and not request.path_info.startswith("/static/") and not request.path_info.startswith("/media/"):
+                    return redirect(init_url)
 
         response = self.get_response(request)
         return response

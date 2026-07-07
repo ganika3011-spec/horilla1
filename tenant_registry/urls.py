@@ -12,4 +12,5 @@ from tenant_registry import views
 urlpatterns = [
     path("login", views.tenant_login, name="tenant-login"),
     path("logout", views.tenant_logout, name="tenant-logout"),
+    path("initialize", views.tenant_initialize, name="tenant-initialize"),
 ]

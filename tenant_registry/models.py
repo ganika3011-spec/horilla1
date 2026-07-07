@@ -44,6 +44,7 @@ class Tenant(models.Model):
     db_password = models.CharField(max_length=200, blank=True, default="")
 
     is_active = models.BooleanField(default=True)
+    is_ready = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

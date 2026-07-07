@@ -11,7 +11,11 @@ from django.shortcuts import render
 
 from horilla.settings import MIDDLEWARE
 
-MIDDLEWARE.append("tenant_registry.middleware.TenantMiddleware")
+try:
+    auth_idx = MIDDLEWARE.index("django.contrib.auth.middleware.AuthenticationMiddleware")
+    MIDDLEWARE.insert(auth_idx, "tenant_registry.middleware.TenantMiddleware")
+except ValueError:
+    MIDDLEWARE.append("tenant_registry.middleware.TenantMiddleware")
 MIDDLEWARE.append("base.middleware.CompanyMiddleware")
 MIDDLEWARE.append("horilla.horilla_middlewares.MethodNotAllowedMiddleware")
 MIDDLEWARE.append("horilla.horilla_middlewares.ThreadLocalMiddleware")
